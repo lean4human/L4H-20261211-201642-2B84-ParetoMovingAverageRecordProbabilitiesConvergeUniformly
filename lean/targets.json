@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-201642-2B84-ParetoMovingAverageRecordProbabilitiesConvergeUniformly",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $\\theta>0$, let $X_1,X_2,\\ldots$ be independent and identically distributed with density $f_\\theta(x)=\\theta x^{-1-\\theta}$ for $x>1$ and zero elsewhere. Set $Y_j=X_{j-1}+X_j$ for $j\\ge 2$. For each integer $n\\ge 3$, define the strict record probability\n$$\nQ_n(\\theta)=\\Pr\\!\\left(Y_n>Y_j\\ \\text{for every }2\\le j<n\\right).\n$$\n\nDoes $nQ_n(\\theta)$ converge to $3/2$ from below as $\\theta$ tends to zero through positive values, uniformly in $n\\ge 3$? More precisely, for every $\\varepsilon>0$, does there exist $\\delta>0$ such that for every $0<\\theta<\\delta$ and every integer $n\\ge 3$,\n$$\n0\\le \\frac32-nQ_n(\\theta)<\\varepsilon?\n$$",
+          "title": "Uniform convergence for two-term moving-average records under Pareto laws",
+          "value": "A single tail-index threshold controls the error in the scaled record probability at every sample size."
+        },
+        "zh": {
+          "statement": "对每个 $\\theta>0$，设 $X_1,X_2,\\ldots$ 独立同分布，其密度在 $x>1$ 时为 $f_\\theta(x)=\\theta x^{-1-\\theta}$，其余处为零。对 $j\\ge 2$，令 $Y_j=X_{j-1}+X_j$。对每个整数 $n\\ge 3$，定义严格破纪录的概率\n$$\nQ_n(\\theta)=\\Pr\\!\\left(Y_n>Y_j\\ \\text{对所有 }2\\le j<n\\right).\n$$\n\n当 $\\theta$ 从正值趋于零时，$nQ_n(\\theta)$ 是否从下方趋于 $3/2$，且对所有 $n\\ge 3$ 一致收敛？具体来说，对任意 $\\varepsilon>0$，是否存在 $\\delta>0$，使得对任意 $0<\\theta<\\delta$ 和任意整数 $n\\ge 3$，都有\n$$\n0\\le \\frac32-nQ_n(\\theta)<\\varepsilon?\n$$",
+          "title": "帕累托分布下两项移动平均记录概率的一致收敛",
+          "value": "同一个尾指数阈值可以控制所有样本量下归一化记录概率的误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claude Godrèche",
+          "Jean-Marc Luck"
+        ],
+        "locator": "Page thirty-one, final sentence of Section Six, subsection Six.",
+        "path": "README.md",
+        "prior_credit": "Godrèche and Luck derived the fixed-sample broad-distribution limit and proposed uniform convergence for the power-law family. The Trureturing formalization establishes the related absolute upper bound for two-term records.",
+        "revision": "90840a99780eef9cd0de48fbf7e40c322169f993",
+        "sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71"
+      },
+      "state": "preparing",
+      "target_digest": "7152e26ad96becae644604234860d2db31e9ba4d937baf3fe1a5ff27c255762b"
+    }
+  }
 }
