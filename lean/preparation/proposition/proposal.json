@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $\\theta>0$, let $X_1,X_2,\\ldots$ be independent and identically distributed with density $f_\\theta(x)=\\theta x^{-1-\\theta}$ for $x>1$ and zero elsewhere.",
+      "id": "sampling-law",
+      "lean_fragment": "        let law : MeasureTheory.Measure ℝ :=\n          MeasureTheory.volume.withDensity (fun x : ℝ =>\n            if 1 < x then ENNReal.ofReal (theta * Real.rpow x (-1 - theta)) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $Y_j=X_{j-1}+X_j$ for $j\\ge 2$.",
+      "id": "two-term-windows",
+      "lean_fragment": "              {x : Fin n → ℝ | ∀ i : Fin n, 1 ≤ i.val → i.val + 2 ≤ n →\n                x ⟨i.val - 1, by\n                  have hi := i.isLt\n                  omega⟩ + x i <\n                x ⟨n - 2, by omega⟩ + x ⟨n - 1, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$, define the strict record probability\n$$\nQ_n(\\theta)=\\Pr\\!\\left(Y_n>Y_j\\ \\text{for every }2\\le j<n\\right).\n$$",
+      "id": "strict-record-probability",
+      "lean_fragment": "        ∀ (n : ℕ) (hn : 3 ≤ n),\n          let q : ℝ :=\n            (MeasureTheory.Measure.pi (fun _ : Fin n => law)\n              {x : Fin n → ℝ | ∀ i : Fin n, 1 ≤ i.val → i.val + 2 ≤ n →\n                x ⟨i.val - 1, by\n                  have hi := i.isLt\n                  omega⟩ + x i <\n                x ⟨n - 2, by omega⟩ + x ⟨n - 1, by omega⟩}).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $nQ_n(\\theta)$ converge to $3/2$ from below as $\\theta$ tends to zero through positive values, uniformly in $n\\ge 3$? More precisely, for every $\\varepsilon>0$, does there exist $\\delta>0$ such that for every $0<\\theta<\\delta$ and every integer $n\\ge 3$,",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "  ∀ epsilon : ℝ, 0 < epsilon →\n    ∃ delta : ℝ, 0 < delta ∧\n      ∀ theta : ℝ, 0 < theta → theta < delta →\n        let law : MeasureTheory.Measure ℝ :=\n          MeasureTheory.volume.withDensity (fun x : ℝ =>\n            if 1 < x then ENNReal.ofReal (theta * Real.rpow x (-1 - theta)) else 0)\n        ∀ (n : ℕ) (hn : 3 ≤ n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n0\\le \\frac32-nQ_n(\\theta)<\\varepsilon?\n$$",
+      "id": "one-sided-error",
+      "lean_fragment": "          let gap : ℝ := (3 : ℝ) / 2 - (n : ℝ) * q\n          0 ≤ gap ∧ gap < epsilon",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90840a99780eef9cd0de48fbf7e40c322169f993",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the Pareto density with lower endpoint one, defines a strict two-term record on a finite independent sample, and expresses convergence from below by one error tolerance and one threshold shared by all sample sizes.",
+      "credit": "Claude Godrèche and Jean-Marc Luck posed the uniform convergence conjecture and derived the fixed-sample limit. The fixed Trureturing theorem proves the separate absolute upper bound for atomless laws.",
+      "motivation": "The paper derives the broad-distribution limit for each fixed sample size. Its Pareto example raises the further question of whether one threshold for the tail index controls the error of the scaled record probability over all sample sizes.",
+      "statement": "For each $\\theta>0$, let $X_1,X_2,\\ldots$ be independent and identically distributed with density $f_\\theta(x)=\\theta x^{-1-\\theta}$ for $x>1$ and zero elsewhere. Set $Y_j=X_{j-1}+X_j$ for $j\\ge 2$. For each integer $n\\ge 3$, define the strict record probability\n$$\nQ_n(\\theta)=\\Pr\\!\\left(Y_n>Y_j\\ \\text{for every }2\\le j<n\\right).\n$$\n\nDoes $nQ_n(\\theta)$ converge to $3/2$ from below as $\\theta$ tends to zero through positive values, uniformly in $n\\ge 3$? More precisely, for every $\\varepsilon>0$, does there exist $\\delta>0$ such that for every $0<\\theta<\\delta$ and every integer $n\\ge 3$,\n$$\n0\\le \\frac32-nQ_n(\\theta)<\\varepsilon?\n$$",
+      "title": "Uniform convergence for two-term moving-average records under Pareto laws"
+    },
+    "zh": {
+      "contribution": "冻结命题给出下端点为一的帕累托密度，在有限独立样本上定义两项和的严格记录事件，并用一个适用于所有样本量的尾指数阈值表达从下方的一致收敛。",
+      "credit": "克洛德·戈德雷什和让-马克·吕克提出了一致收敛猜想，并推导了固定样本量的极限。Trureturing 的固定定理证明了无原子概率律下独立提出的绝对上界。",
+      "motivation": "论文对每个固定样本量推导了展宽极限。帕累托分布的例子进一步提出，能否用同一个尾指数阈值控制所有样本量下归一化记录概率的误差。",
+      "statement": "对每个 $\\theta>0$，设 $X_1,X_2,\\ldots$ 独立同分布，其密度在 $x>1$ 时为 $f_\\theta(x)=\\theta x^{-1-\\theta}$，其余处为零。对 $j\\ge 2$，令 $Y_j=X_{j-1}+X_j$。对每个整数 $n\\ge 3$，定义严格破纪录的概率\n$$\nQ_n(\\theta)=\\Pr\\!\\left(Y_n>Y_j\\ \\text{对所有 }2\\le j<n\\right).\n$$\n\n当 $\\theta$ 从正值趋于零时，$nQ_n(\\theta)$ 是否从下方趋于 $3/2$，且对所有 $n\\ge 3$ 一致收敛？具体来说，对任意 $\\varepsilon>0$，是否存在 $\\delta>0$，使得对任意 $0<\\theta<\\delta$ 和任意整数 $n\\ge 3$，都有\n$$\n0\\le \\frac32-nQ_n(\\theta)<\\varepsilon?\n$$",
+      "title": "帕累托分布下两项移动平均记录概率的一致收敛"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201642-2B84-ParetoMovingAverageRecordProbabilitiesConvergeUniformly",
+  "review_scope": {
+    "boundary_cases": "At sample sizes three and four the universal values on page nine give exactly three halves after scaling. Figure One starts at four, and including three preserves the conjecture. The first complete window at size two is excluded. The density vanishes at its lower endpoint, a Lebesgue null singleton.",
+    "correspondence": {
+      "conclusion": "The gap between three halves and the scaled probability is nonnegative and is smaller than any prescribed positive error once the tail index is below one shared positive threshold.",
+      "correspondence": "Lean takes the real-valued mass of the strict event under the finite product law. Its finite indices are shifted down by one from the observation labels in the paper. Its outer real quantifiers express the required uniformity.",
+      "definitions": "Table One specifies the Pareto density. The two-term sums in Section One and the strict record event on page thirty give the finite product measure and the comparison with every earlier complete window.",
+      "hypotheses": "The observations are independent with the same positive Pareto law at each positive tail index. The final complete window is compared at each sample size of at least three.",
+      "reviewer": "site-review-STcbTUzhGVMyYwP2Ona6JkWjSvkeoQKPYCX50QlKNuQ",
+      "scope": "The conjecture addresses the two-term Pareto family in Figure One. The separate preceding upper-bound conjecture and the larger-window predictions are documented at their own source locations.",
+      "source_statement": "The final sentence of subsection Six of Section Six on page thirty-one of the second arXiv version conjectures that the scaled record probability in Figure One tends to three halves from below as the positive Pareto tail index tends to zero, uniformly over sample sizes."
+    },
+    "dependencies": "The target imports Mathlib for real powers, Lebesgue density, finite product measure, and finite index arithmetic. The PDF fixes the definitions and conjecture. The fixed Trureturing theorem supplies only the related upper bound.",
+    "domains": "Observations, tail indices, and error parameters are real. A sample size is a natural number at least three. Each sample is a real-valued function on the finite type with that many indices.",
+    "nonvacuity": "Each positive threshold admits strictly smaller positive tail indices. For such an index the stated density has mass one on the ray above one. At size three there is already one earlier complete window to compare.",
+    "preparer": "site-publication-90840a99780eef9cd0de48fbf7e40c322169f993",
+    "reviewer": "site-review-STcbTUzhGVMyYwP2Ona6JkWjSvkeoQKPYCX50QlKNuQ",
+    "source_sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71",
+    "target_digest": "7152e26ad96becae644604234860d2db31e9ba4d937baf3fe1a5ff27c255762b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude Godrèche",
+      "Jean-Marc Luck"
+    ],
+    "locator": "Page thirty-one, final sentence of Section Six, subsection Six.",
+    "path": "README.md",
+    "prior_credit": "Godrèche and Luck derived the fixed-sample broad-distribution limit and proposed uniform convergence for the power-law family. The Trureturing formalization establishes the related absolute upper bound for two-term records.",
+    "revision": "90840a99780eef9cd0de48fbf7e40c322169f993",
+    "sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71"
+  },
+  "source_digest": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71",
+  "sources": {
+    "README.md": {
+      "sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ epsilon : ℝ, 0 < epsilon →\n    ∃ delta : ℝ, 0 < delta ∧\n      ∀ theta : ℝ, 0 < theta → theta < delta →\n        let law : MeasureTheory.Measure ℝ :=\n          MeasureTheory.volume.withDensity (fun x : ℝ =>\n            if 1 < x then ENNReal.ofReal (theta * Real.rpow x (-1 - theta)) else 0)\n        ∀ (n : ℕ) (hn : 3 ≤ n),\n          let q : ℝ :=\n            (MeasureTheory.Measure.pi (fun _ : Fin n => law)\n              {x : Fin n → ℝ | ∀ i : Fin n, 1 ≤ i.val → i.val + 2 ≤ n →\n                x ⟨i.val - 1, by\n                  have hi := i.isLt\n                  omega⟩ + x i <\n                x ⟨n - 2, by omega⟩ + x ⟨n - 1, by omega⟩}).toReal\n          let gap : ℝ := (3 : ℝ) / 2 - (n : ℝ) * q\n          0 ≤ gap ∧ gap < epsilon\n",
+    "state": "preparing",
+    "target_digest": "7152e26ad96becae644604234860d2db31e9ba4d937baf3fe1a5ff27c255762b"
+  },
+  "target_id": "proposition"
+}

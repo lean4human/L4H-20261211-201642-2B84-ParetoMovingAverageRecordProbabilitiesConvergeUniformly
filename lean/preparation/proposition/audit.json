@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict lower endpoint agrees with the support column of Table One. The chosen value at the endpoint has no effect on the measure.",
+      "clause": "sampling-law",
+      "conclusion": "The resulting probability measure is the Pareto law in Table One. Its finite product recovers independent observations with identical marginals.",
+      "definitions": "Lebesgue measure is weighted on the ray above one by the tail index times the real power with exponent minus one minus the index. The other branch is zero.",
+      "dependencies": "The source is Table One on page four and the identification of the power-law family in subsection Six of Section Six. Lean uses real powers and Mathlib density measures.",
+      "hypotheses": "The tail index is strictly positive. On the nonzero branch the base exceeds one, so the real density is positive and conversion to an extended nonnegative real preserves it.",
+      "nonvacuity": "For every positive tail index, integrating the power density above one yields total mass one. Thus the quantified parameter describes a genuine probability law.",
+      "quantifiers": "For each real tail index allowed by the limit quantifiers, the same measure is assigned to every observation in the finite sample.",
+      "scope_and_credit": "Godrèche and Luck specify the power-law family and use its positive tail index in the original conjecture. The formal target uses the whole family approaching zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sample size three the old window uses the first and second observations, and the terminal window uses the second and third observations.",
+      "clause": "two-term-windows",
+      "conclusion": "The old two-term sums are exactly the complete windows from the second observation through the penultimate one, and the last two coordinates form the terminal sum.",
+      "definitions": "The paper labels observations starting at one. A Lean index of value i selects the paper observation numbered i plus one. The preceding coordinate forms the other summand.",
+      "dependencies": "The window convention comes from Equation One dot Four and the discussion of the common positive normalization. The finite index bounds are expressed in natural number arithmetic.",
+      "hypotheses": "A sample size of at least three validates both terminal indices. The old window guards ensure a predecessor exists and keep the current index before the terminal index.",
+      "nonvacuity": "The old index of value one meets both guards for every sample size of at least three, so the set of actual comparisons is nonempty.",
+      "quantifiers": "The comparison ranges over the finite indices of the sample whose values run from one through two less than the sample size.",
+      "scope_and_credit": "Godrèche and Luck define these two-term sums. Division by two to form an average preserves strict order and therefore the record event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie with any earlier sum fails the record test. The first complete window supplies the earliest comparison and no incomplete window is counted.",
+      "clause": "strict-record-probability",
+      "conclusion": "The last window beats every earlier complete window exactly when every old sum is strictly less than the final sum. This is the event defined on page thirty.",
+      "definitions": "The record probability is the finite product measure of the set of samples meeting all window comparisons. Taking its real value yields the probability used in the source.",
+      "dependencies": "Section One specifies the strict record and its starting window, and page thirty states the maximum over the earlier complete sums. Finite intersections of strict inequalities of continuous sums are measurable.",
+      "hypotheses": "Each coordinate has the given Pareto law and the product encodes independence. The old windows and the terminal window may overlap in one observation.",
+      "nonvacuity": "At sample size three the comparison reduces to the third observation exceeding the first, which has probability one half under the continuous common law.",
+      "quantifiers": "For each sample size of at least three the predicate requires a strict comparison for every earlier complete window.",
+      "scope_and_credit": "The record event belongs to the original paper. The upstream atomless theorem uses this event for the absolute upper bound, which is a separate conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail index approaches zero through positive values. The additional sample size three has exactly the limiting scaled value, so adjoining it to the plotted range preserves uniformity.",
+      "clause": "uniform-quantifiers",
+      "conclusion": "At every allowed parameter and sample size the one-sided error must lie below the prescribed tolerance. The tolerance threshold is independent of the sample size.",
+      "definitions": "Uniformity means that the same threshold works at all allowed sample sizes. The inner law depends on the tail index chosen below that threshold.",
+      "dependencies": "The final sentence on page thirty-one states uniformity in sample size. Equation Six dot Thirty-three gives the fixed-sample limit that motivates this stronger quantifier order.",
+      "hypotheses": "The tail index is strictly between zero and the threshold, and the inner quantification includes every natural sample size of at least three.",
+      "nonvacuity": "Any positive threshold contains positive indices, for instance its half. The sample size domain includes three and also arbitrarily large sample sizes.",
+      "quantifiers": "Every positive real tolerance has a positive real threshold chosen before quantifying over the tail index and the sample size.",
+      "scope_and_credit": "The paper authors propose uniform convergence in the Pareto tail index. This clause concerns that original conjecture and keeps the sample size inside its uniform estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower inequality allows equality, as required by the exact scaled values at sample sizes three and four. A gap exactly equal to the tolerance fails the upper inequality.",
+      "clause": "one-sided-error",
+      "conclusion": "The gap is nonnegative and strictly less than the tolerance. These two inequalities express convergence of the scaled record probability from below.",
+      "definitions": "Lean subtracts the sample size times the real record probability from three halves, using the natural sample size cast to a real number.",
+      "dependencies": "The limiting constant is the scaled value from Equation Six dot Thirty-three. The previous sentence on page thirty-one proposes the separate absolute upper bound, which the fixed upstream theorem proves.",
+      "hypotheses": "The probability refers to the same two-term Pareto record event throughout. The tolerance is strictly positive and the sample size is at least three.",
+      "nonvacuity": "The exact small sample values give admissible equality in the lower inequality and satisfy every positive error tolerance, while the claim also governs unbounded sample sizes.",
+      "quantifiers": "The same pair of inequalities is required for every allowed tail index and sample size under each chosen tolerance and threshold.",
+      "scope_and_credit": "The one-sided direction and limiting constant come from the original authors. The absolute upper-bound proof supplies the sign of the gap and has its own attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "140e7cebea699b982f2ab2264cbcb6e2420d4d7ba142f327c4ab47ee5ee84b9b",
+  "repository": "lean4human/L4H-20261211-201642-2B84-ParetoMovingAverageRecordProbabilitiesConvergeUniformly",
+  "reviewer_operation": "site-review-STcbTUzhGVMyYwP2Ona6JkWjSvkeoQKPYCX50QlKNuQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence on page thirty-one of the second arXiv version explicitly specifies both the one-sided direction and uniformity in sample size for the Pareto tail index in Figure One. Table One, the definitions in Section One, and the strict comparison with all earlier complete windows on page thirty identify the density and event fully. The fixed-sample limit applies from size three and the exact values at sizes three and four explain both the plotted range and the inclusive lower inequality. The five clauses cover the product law, indexing of complete windows, strict record probability, parameter and sample-size quantifiers, and both inequalities of the stated error. The preceding absolute upper-bound proposal, the fixed-sample limit, and the later larger-window predictions each have their own scope.",
+  "source_digest": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71",
+  "target_id": "proposition"
+}
