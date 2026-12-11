@@ -24,6 +24,30 @@
           "value": "同一个尾指数阈值可以控制所有样本量下归一化记录概率的误差。"
         }
       },
+      "review": {
+        "boundary_cases": "At sample sizes three and four the universal values on page nine give exactly three halves after scaling. Figure One starts at four, and including three preserves the conjecture. The first complete window at size two is excluded. The density vanishes at its lower endpoint, a Lebesgue null singleton.",
+        "correspondence": {
+          "conclusion": "The gap between three halves and the scaled probability is nonnegative and is smaller than any prescribed positive error once the tail index is below one shared positive threshold.",
+          "correspondence": "Lean takes the real-valued mass of the strict event under the finite product law. Its finite indices are shifted down by one from the observation labels in the paper. Its outer real quantifiers express the required uniformity.",
+          "definitions": "Table One specifies the Pareto density. The two-term sums in Section One and the strict record event on page thirty give the finite product measure and the comparison with every earlier complete window.",
+          "hypotheses": "The observations are independent with the same positive Pareto law at each positive tail index. The final complete window is compared at each sample size of at least three.",
+          "reviewer": "site-review-STcbTUzhGVMyYwP2Ona6JkWjSvkeoQKPYCX50QlKNuQ",
+          "scope": "The conjecture addresses the two-term Pareto family in Figure One. The separate preceding upper-bound conjecture and the larger-window predictions are documented at their own source locations.",
+          "source_statement": "The final sentence of subsection Six of Section Six on page thirty-one of the second arXiv version conjectures that the scaled record probability in Figure One tends to three halves from below as the positive Pareto tail index tends to zero, uniformly over sample sizes."
+        },
+        "dependencies": "The target imports Mathlib for real powers, Lebesgue density, finite product measure, and finite index arithmetic. The PDF fixes the definitions and conjecture. The fixed Trureturing theorem supplies only the related upper bound.",
+        "domains": "Observations, tail indices, and error parameters are real. A sample size is a natural number at least three. Each sample is a real-valued function on the finite type with that many indices.",
+        "evidence": {
+          "audit_sha256": "ff0f2f37e485cbc6cc7f54f65bda0c867dde7fbb7e841ced7ff7374401acd3cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "140e7cebea699b982f2ab2264cbcb6e2420d4d7ba142f327c4ab47ee5ee84b9b"
+        },
+        "nonvacuity": "Each positive threshold admits strictly smaller positive tail indices. For such an index the stated density has mass one on the ray above one. At size three there is already one earlier complete window to compare.",
+        "preparer": "site-publication-90840a99780eef9cd0de48fbf7e40c322169f993",
+        "reviewer": "site-review-STcbTUzhGVMyYwP2Ona6JkWjSvkeoQKPYCX50QlKNuQ",
+        "source_sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71",
+        "target_digest": "7152e26ad96becae644604234860d2db31e9ba4d937baf3fe1a5ff27c255762b"
+      },
       "source": {
         "authors": [
           "Claude Godrèche",
@@ -35,7 +59,7 @@
         "revision": "90840a99780eef9cd0de48fbf7e40c322169f993",
         "sha256": "47be36df04d43203511cb8de10d9b8cb132784d5fcae5685e7206f04b4a48e71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7152e26ad96becae644604234860d2db31e9ba4d937baf3fe1a5ff27c255762b"
     }
   }
